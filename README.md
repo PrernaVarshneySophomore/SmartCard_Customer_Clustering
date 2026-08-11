@@ -1,4 +1,145 @@
-# 🛒 SmartCard Customer Clustering
+# SmartCard Customer Clustering
+
+> **Unsupervised Machine Learning | Customer Segmentation | PCA | Agglomerative Clustering**
+
+An unsupervised ML project that segments **2,240 SmartCard customers** based on demographics, purchasing behaviour, engagement, and campaign response.
+
+## Highlights
+
+* Data cleaning and feature engineering
+* Categorical encoding and standardization
+* PCA dimensionality reduction
+* Elbow Method and Silhouette Score analysis
+* K-Means and Agglomerative Clustering
+* **4 business-oriented customer segments**
+
+## Dataset
+
+**File:** `smartcart_customers.csv`
+**Records:** 2,240 | **Original Features:** 22
+
+| Feature               | Description                  |
+| --------------------- | ---------------------------- |
+| `ID`                  | Unique customer identifier   |
+| `Year_Birth`          | Customer's year of birth     |
+| `Education`           | Education level              |
+| `Marital_Status`      | Marital status               |
+| `Income`              | Annual income                |
+| `Kidhome`             | Number of children           |
+| `Teenhome`            | Number of teenagers          |
+| `Dt_Customer`         | Customer enrollment date     |
+| `Recency`             | Days since last purchase     |
+| `MntWines`            | Spending on wine             |
+| `MntFruits`           | Spending on fruit            |
+| `MntMeatProducts`     | Spending on meat             |
+| `MntFishProducts`     | Spending on fish             |
+| `MntSweetProducts`    | Spending on sweets           |
+| `MntGoldProds`        | Spending on gold products    |
+| `NumDealsPurchases`   | Purchases using deals        |
+| `NumWebPurchases`     | Website purchases            |
+| `NumCatalogPurchases` | Catalog purchases            |
+| `NumStorePurchases`   | Store purchases              |
+| `NumWebVisitsMonth`   | Monthly website visits       |
+| `Complain`            | Customer complaint indicator |
+| `Response`            | Campaign response indicator  |
+
+### Engineered Features
+
+| Feature                | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| `Age`                  | Age derived from `Year_Birth`                   |
+| `Customer_Tenure_Days` | Tenure derived from `Dt_Customer`               |
+| `Total_Spending`       | Combined spending across six product categories |
+| `Total_Children`       | Children + teenagers                            |
+| `Living_With`          | Grouped living status from `Marital_Status`     |
+
+## ML Pipeline
+
+```text
+Customer Data
+     ↓
+Cleaning & Feature Engineering
+     ↓
+Encoding & Standardization
+     ↓
+PCA (3 Components)
+     ↓
+Cluster Analysis
+     ↓
+Agglomerative Clustering
+     ↓
+4 Customer Segments
+```
+
+## Final Model
+
+```python
+AgglomerativeClustering(
+    n_clusters=4,
+    linkage="ward"
+)
+```
+
+Clustering is performed on the **3 PCA components**.
+
+## Customer Segments
+
+| Cluster | SmartCard Segment              | Profile                                                                               |
+| ------: | ------------------------------ | ------------------------------------------------------------------------------------- |
+|       0 | **SmartCard Family Savers**    | Lower-income partner households with lower spending and more children.                |
+|       1 | **SmartCard Premium Partners** | Higher-income partner households with strong multi-channel purchasing.                |
+|       2 | **SmartCard Solo Savers**      | Lower-income customers living alone with relatively low spending.                     |
+|       3 | **SmartCard Elite Singles**    | Higher-income customers living alone with high spending and strong campaign response. |
+
+> Cluster names are business interpretations of the discovered groups, not original dataset labels.
+
+## Project Structure
+
+```text
+SmartCard-Customer-Clustering/
+├── smartcart.ipynb
+├── smartcart_customers.csv
+└── README.md
+```
+
+## Technologies
+
+**Python · Pandas · NumPy · Matplotlib · Seaborn · Scikit-learn**
+
+**PCA · K-Means · Agglomerative Clustering**
+
+## Run Locally
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn kneed jupyter
+jupyter notebook
+```
+
+Open `smartcart.ipynb` and run the cells sequentially.
+
+## Business Applications
+
+* Personalized marketing
+* Customer targeting
+* Campaign optimization
+* Premium customer identification
+* Customer retention
+* Product recommendations
+
+## Author
+
+**Prerna Varshney**
+
+## License
+
+This project is licensed for use, modification, and distribution with appropriate attribution.
+
+
+
+
+
+
+<!-- # 🛒 SmartCard Customer Clustering
 
 > 🧠 **Unsupervised Machine Learning | Customer Segmentation | PCA + Agglomerative Clustering**
 
@@ -274,4 +415,4 @@ You are free to use, modify, and distribute this project with appropriate attrib
 
 ### ⭐ If you find this project useful, consider giving it a star!
 
-**Built with Python & Machine Learning ❤️**
+**Built with Python & Machine Learning ❤️** -->
